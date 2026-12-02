@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Home | Workshop Portal{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Departmental workshops and talks</h1>
+    <p>Browse upcoming sessions, see who is speaking, and propose your own workshop.</p>
+    <a href="{% url 'workshop_list' %}" class="btn">Browse workshops</a>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'signup' %}" class="btn btn-outline">Create an account</a>
+    {% endif %}
+    <p class="muted small">{{ total }} workshop{{ total|pluralize }} listed so far</p>
+</section>
+
+<h2>Coming up next</h2>
+{% if upcoming %}
+    <div class="grid">
+        {% for workshop in upcoming %}
+            {% include '_workshop_card.html' %}
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="muted">No upcoming workshops yet. Be the first to propose one.</p>
+{% endif %}
+{% endblock %}

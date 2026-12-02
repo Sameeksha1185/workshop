@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+db.sqlite3
+staticfiles/
+media/*
+!media/profile_images/
+media/profile_images/*
+!media/profile_images/.gitkeep
+.env
+.DS_Store

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="form-card center">
+    <h1>404</h1>
+    <p>Sorry, we could not find that page.</p>
+    <a href="{% url 'home' %}" class="btn">Go home</a>
+</div>
+{% endblock %}

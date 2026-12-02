@@ -1,0 +1,9 @@
+{# One workshop card. Used on the home page and the list page #}
+<div class="card">
+    <span class="badge badge-{{ workshop.status|lower }}">{{ workshop.status }}</span>
+    <h3>{{ workshop.title }}</h3>
+    <p class="muted">{{ workshop.speaker_name }} &middot; {{ workshop.venue }}</p>
+    <p class="muted">{{ workshop.session_date|date:"d M Y, H:i" }}</p>
+    <p class="muted">{{ workshop.seats_left }} of {{ workshop.seat_limit }} seats left</p>
+    <a href="{% url 'workshop_detail' workshop.pk %}" class="card-link">View details</a>
+</div>

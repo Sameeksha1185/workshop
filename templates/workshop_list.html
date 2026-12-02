@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Workshops | Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>All workshops</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'workshop_create' %}" class="btn">Propose a workshop</a>
+    {% endif %}
+</div>
+
+<form method="get" class="search-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search by title or speaker">
+    <button type="submit" class="btn">Search</button>
+</form>
+
+{% if page_obj.object_list %}
+    <div class="grid">
+        {% for workshop in page_obj %}
+            {% include '_workshop_card.html' %}
+        {% endfor %}
+    </div>
+    {% include '_pagination.html' %}
+{% else %}
+    <p class="muted">No workshops found.</p>
+{% endif %}
+{% endblock %}

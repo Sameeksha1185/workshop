@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My profile | Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card center">
+    <h1>My profile</h1>
+
+    {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" alt="Profile photo" class="avatar-big">
+    {% else %}
+        <div class="avatar-big avatar-empty">{{ user.username|slice:":1"|upper }}</div>
+    {% endif %}
+
+    <h3>{{ user.username }}</h3>
+    <p class="muted">{{ user.email }}</p>
+
+    <form method="post" enctype="multipart/form-data" class="left" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+        <button type="submit" class="btn">Save photo</button>
+    </form>
+</div>
+{% endblock %}

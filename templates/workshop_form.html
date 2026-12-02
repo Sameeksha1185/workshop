@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} | Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>{{ page_title }}</h1>
+    <form method="post" id="workshop-form" data-new="{% if is_new %}yes{% else %}no{% endif %}" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+        <button type="submit" class="btn">Save workshop</button>
+        <a href="{% url 'workshop_list' %}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Delete workshop | Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card center">
+    <h1>Delete this workshop?</h1>
+    <p>You are about to delete <strong>{{ workshop.title }}</strong>. This cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'workshop_detail' workshop.pk %}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}

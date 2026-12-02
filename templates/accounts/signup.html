@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Sign up | Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Create your account</h1>
+    <form method="post" enctype="multipart/form-data" id="signup-form" novalidate>
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+        <button type="submit" class="btn">Sign up</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}
